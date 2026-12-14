@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edge TTS 在线语音合成</title>
+  </head>
+  <body>
+    <main class="card">
+      <h1>🎙️ Edge TTS 语音合成</h1>
+      <p class="subtitle">基于 Microsoft Edge 大声朗读接口 · 无需 API Key</p>
+
+      <div class="notice">
+        ⚠️ <strong>浏览器兼容性提示：</strong>接口只接受
+        <strong>Microsoft Edge</strong> 的浏览器标识，Chrome / Firefox / Safari
+        会被服务端拒绝，页面会提示连接失败。请使用最新版 Microsoft Edge
+        打开本页面。
+      </div>
+
+      <label for="text-input">要合成的文本</label>
+      <p class="privacy" id="privacy-notice">
+        🔒 输入的文本会发送至微软 Edge 大声朗读服务完成合成（经 WSS
+        加密传输），本页面不做本地合成也不保存内容。请勿提交密码、身份证号等敏感信息。
+      </p>
+      <textarea
+        id="text-input"
+        aria-describedby="privacy-notice"
+        placeholder="输入要转换为语音的文本…"
+        maxlength="5000"
+      >
+你好，欢迎使用 Edge TTS 语音合成。这是一段测试文本。</textarea
+      >
+
+      <div class="row">
+        <div>
+          <label for="voice-select">音色</label>
+          <select id="voice-select">
+            <option value="zh-CN-XiaoxiaoNeural">晓晓 (女, 中文)</option>
+            <option value="zh-CN-YunxiNeural">云希 (男, 中文)</option>
+            <option value="zh-CN-YunjianNeural">云健 (男, 中文)</option>
+            <option value="zh-CN-XiaoyiNeural">晓伊 (女, 中文)</option>
+            <option value="zh-CN-YunyangNeural">云扬 (男, 中文)</option>
+            <option value="en-US-AvaMultilingualNeural">Ava (女, 英语)</option>
+            <option value="en-US-AndrewMultilingualNeural">
+              Andrew (男, 英语)
+            </option>
+            <option value="ja-JP-NanamiNeural">Nanami (女, 日语)</option>
+          </select>
+        </div>
+        <div>
+          <label for="rate-slider"
+            >语速 <span class="rate-value" id="rate-label">+0%</span></label
+          >
+          <input
+            type="range"
+            id="rate-slider"
+            min="-50"
+            max="100"
+            value="0"
+            step="10"
+          />
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-primary" id="synthesize-button" type="button">
+          🔊 合成语音
+        </button>
+        <button
+          class="btn-download"
+          id="download-button"
+          type="button"
+          disabled
+        >
+          ⬇️ 下载 MP3
+        </button>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <audio id="audio-player" controls></audio>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

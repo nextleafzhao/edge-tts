@@ -1,0 +1,277 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  background: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 640px;
+  padding: 28px 32px 32px;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.notice {
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: #795548;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+.notice strong {
+  color: #e65100;
+}
+
+.privacy {
+  font-size: 12.5px;
+  color: #5f6b7a;
+  background: #f5f8fc;
+  border-left: 3px solid #a8c4e5;
+  border-radius: 6px;
+  padding: 8px 12px;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+textarea {
+  width: 100%;
+  height: 110px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.2s;
+  line-height: 1.6;
+}
+
+textarea:focus {
+  border-color: #4a90d9;
+}
+
+.row {
+  display: flex;
+  gap: 14px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.row > div {
+  flex: 1;
+  min-width: 160px;
+}
+
+select,
+input[type="range"] {
+  width: 100%;
+}
+
+select {
+  padding: 10px 12px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 13.5px;
+  background: #fff;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+select:focus {
+  border-color: #4a90d9;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: #e0e0e0;
+  outline: none;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px solid #4a90d9;
+  outline-offset: 4px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #4a90d9;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(74, 144, 217, 0.4);
+}
+
+.rate-value {
+  display: inline-block;
+  font-size: 12.5px;
+  color: #4a90d9;
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+button {
+  flex: 1;
+  min-width: 120px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #4a90d9;
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: #4a90d9;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #3a7bc8;
+  box-shadow: 0 4px 12px rgba(74, 144, 217, 0.35);
+}
+
+.btn-primary.busy {
+  background: #d9822b;
+}
+
+.btn-primary.busy:hover:not(:disabled) {
+  background: #c4741f;
+  box-shadow: 0 4px 12px rgba(217, 130, 43, 0.35);
+}
+
+.btn-secondary {
+  background: #f0f2f5;
+  color: #444;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #e4e6ea;
+}
+
+.btn-download {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.btn-download:hover:not(:disabled) {
+  background: #c8e6c9;
+}
+
+.status {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #888;
+  min-height: 20px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.status.error {
+  color: #d32f2f;
+}
+
+.status.success {
+  color: #2e7d32;
+}
+
+audio {
+  width: 100%;
+  margin-top: 16px;
+  border-radius: 10px;
+  display: none;
+}
+
+audio.visible {
+  display: block;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
